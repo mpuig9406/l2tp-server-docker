@@ -1,0 +1,20 @@
+
+services:
+  l2tp:
+    image: gritsenko/l2tp_without_ipsec:latest
+    container_name: l2tp-server
+    restart: always
+    privileged: true
+    ports:
+      - 1701:1701/udp
+      - 500:500/udp
+      - 4500:4500/udp
+    environment:
+      VPN_IPSEC_PSK: TuClavePreCompartida
+      VPN_USER: vpnuser
+      VPN_PASSWORD: MiPassword123
+      # Usuarios adicionales (opcional):
+      # VPN_ADDL_USERS: usuario2 usuario3
+      # VPN_ADDL_PASSWORDS: pass2 pass3
+    volumes:
+      - /lib/modules:/lib/modules:ro
